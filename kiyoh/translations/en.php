@@ -21,3 +21,4 @@ $_MODULE['<{kiyoh}prestashop>kiyoh_enable_desc'] = 'Enable or disable the Kiyoh 
 $_MODULE['<{kiyoh}prestashop>kiyoh_platform_desc'] = 'Select the review platform to use';
 $_MODULE['<{kiyoh}prestashop>kiyoh_location_id_desc'] = 'Your Kiyoh/Klantenvertellen Location ID';
 $_MODULE['<{kiyoh}prestashop>kiyoh_api_key_desc'] = 'Your Kiyoh/Klantenvertellen API Key';
+$_MODULE['<{kiyoh}prestashop>kiyoh_16a31feb6099bf93d25137807c01da35'] = 'Type of review invitation to send. Shop reviews are the default. Product and combined invitations require the product reviews package.';

@@ -21,3 +21,4 @@ $_MODULE['<{kiyoh}prestashop>kiyoh_enable_desc'] = 'Schakel de Kiyoh module in o
 $_MODULE['<{kiyoh}prestashop>kiyoh_platform_desc'] = 'Selecteer het review platform om te gebruiken';
 $_MODULE['<{kiyoh}prestashop>kiyoh_location_id_desc'] = 'Uw Kiyoh/Klantenvertellen Locatie ID';
 $_MODULE['<{kiyoh}prestashop>kiyoh_api_key_desc'] = 'Uw Kiyoh/Klantenvertellen API Sleutel';
+$_MODULE['<{kiyoh}prestashop>kiyoh_16a31feb6099bf93d25137807c01da35'] = 'Soort review-uitnodiging. Standaard worden alleen winkelreviews uitgenodigd. Product- en gecombineerde uitnodigingen vereisen het productreviews-pakket.';

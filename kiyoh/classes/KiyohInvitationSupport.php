@@ -153,4 +153,23 @@ class KiyohInvitationSupport
 
         return false;
     }
+
+    /**
+     * Resolve invitation type from configuration (shop-only default).
+     *
+     * @param mixed $value Raw configuration value
+     */
+    public static function normalizeInvitationType($value): string
+    {
+        if (!is_string($value) || $value === '') {
+            return 'shop';
+        }
+
+        $value = strtolower(trim($value));
+        if (in_array($value, ['shop', 'product', 'both'], true)) {
+            return $value;
+        }
+
+        return 'shop';
+    }
 }

@@ -317,7 +317,7 @@ class Kiyoh extends Module
             'KIYOH_EXCLUDED_CODES' => '',
             'KIYOH_TRIGGER_STATUS' => '',
             'KIYOH_DELAY_DAYS' => '7',
-            'KIYOH_INVITATION_TYPE' => 'both',
+            'KIYOH_INVITATION_TYPE' => 'shop',
             'KIYOH_MAX_PRODUCTS' => '5',
             'KIYOH_PRODUCT_SORT_ORDER' => 'cart_order',
             'KIYOH_EXCLUDED_GROUPS' => '',
@@ -957,12 +957,12 @@ class Kiyoh extends Module
                     'type' => 'select',
                     'label' => $this->l('Invitation Type'),
                     'name' => 'KIYOH_INVITATION_TYPE',
-                    'desc' => $this->l('Type of review invitation to send'),
+                    'desc' => $this->l('Type of review invitation to send. Shop reviews are the default. Product and combined invitations require the product reviews package.'),
                     'options' => array(
                         'query' => array(
-                            array('id_option' => 'both', 'name' => $this->l('Shop + Product Reviews')),
+                            array('id_option' => 'shop', 'name' => $this->l('Shop Reviews Only')),
                             array('id_option' => 'product', 'name' => $this->l('Product Reviews Only')),
-                            array('id_option' => 'shop', 'name' => $this->l('Shop Reviews Only'))
+                            array('id_option' => 'both', 'name' => $this->l('Shop + Product Reviews')),
                         ),
                         'id' => 'id_option',
                         'name' => 'name'
@@ -1092,7 +1092,10 @@ class Kiyoh extends Module
         $helper->fields_value['KIYOH_EXCLUDED_CODES'] = Configuration::get('KIYOH_EXCLUDED_CODES');
         $helper->fields_value['KIYOH_TRIGGER_STATUS[]'] = !empty($triggerStatus) ? explode(',', $triggerStatus) : array();
         $helper->fields_value['KIYOH_DELAY_DAYS'] = Configuration::get('KIYOH_DELAY_DAYS');
-        $helper->fields_value['KIYOH_INVITATION_TYPE'] = Configuration::get('KIYOH_INVITATION_TYPE');
+        require_once dirname(__FILE__) . '/classes/KiyohInvitationSupport.php';
+        $helper->fields_value['KIYOH_INVITATION_TYPE'] = KiyohInvitationSupport::normalizeInvitationType(
+            Configuration::get('KIYOH_INVITATION_TYPE')
+        );
         $helper->fields_value['KIYOH_MAX_PRODUCTS'] = Configuration::get('KIYOH_MAX_PRODUCTS');
         $helper->fields_value['KIYOH_PRODUCT_SORT_ORDER'] = Configuration::get('KIYOH_PRODUCT_SORT_ORDER');
         $helper->fields_value['KIYOH_EXCLUDED_GROUPS[]'] = !empty($excludedGroups) ? explode(',', $excludedGroups) : array();

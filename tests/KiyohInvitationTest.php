@@ -69,5 +69,13 @@ $simulatedLog = sprintf(
 check(strpos($simulatedLog, 'customer@shop.example') === false, 'success log line has no plain email');
 check(strpos($simulatedLog, 'c***@shop.example') !== false, 'success log line uses masked email');
 
+same('shop', KiyohInvitationSupport::normalizeInvitationType(null), 'null invitation type defaults to shop');
+same('shop', KiyohInvitationSupport::normalizeInvitationType(false), 'false invitation type defaults to shop');
+same('shop', KiyohInvitationSupport::normalizeInvitationType(''), 'empty invitation type defaults to shop');
+same('shop', KiyohInvitationSupport::normalizeInvitationType('unknown'), 'unknown invitation type defaults to shop');
+same('both', KiyohInvitationSupport::normalizeInvitationType('both'), 'both is preserved');
+same('product', KiyohInvitationSupport::normalizeInvitationType('product'), 'product is preserved');
+same('shop', KiyohInvitationSupport::normalizeInvitationType('shop'), 'shop is preserved');
+
 fwrite(STDOUT, "KiyohInvitationTest: $assertions assertions, $failures failures\n");
 exit($failures > 0 ? 1 : 0);

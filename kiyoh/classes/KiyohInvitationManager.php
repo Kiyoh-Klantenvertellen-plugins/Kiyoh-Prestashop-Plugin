@@ -146,7 +146,9 @@ class KiyohInvitationManager
             }
             
             // Check if order has valid products (only required for product/both invitations)
-            $invitationType = $this->config['invitation_type'] ?? 'both';
+            $invitationType = KiyohInvitationSupport::normalizeInvitationType(
+                $this->config['invitation_type'] ?? null
+            );
             if ($invitationType !== 'shop') {
                 $productCodes = $this->extractProductCodes($order);
                 if (empty($productCodes)) {

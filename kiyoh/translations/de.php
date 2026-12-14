@@ -21,3 +21,4 @@ $_MODULE['<{kiyoh}prestashop>kiyoh_enable_desc'] = 'Kiyoh Modul aktivieren oder 
 $_MODULE['<{kiyoh}prestashop>kiyoh_platform_desc'] = 'Wählen Sie die zu verwendende Review-Plattform';
 $_MODULE['<{kiyoh}prestashop>kiyoh_location_id_desc'] = 'Ihre Kiyoh/Klantenvertellen Standort ID';
 $_MODULE['<{kiyoh}prestashop>kiyoh_api_key_desc'] = 'Ihr Kiyoh/Klantenvertellen API Schlüssel';
+$_MODULE['<{kiyoh}prestashop>kiyoh_16a31feb6099bf93d25137807c01da35'] = 'Art der Bewertungseinladung. Standard sind nur Shop-Bewertungen. Produkt- und kombinierte Einladungen erfordern das Produktbewertungs-Paket.';

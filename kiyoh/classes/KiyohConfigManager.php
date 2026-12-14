@@ -11,6 +11,8 @@ if (!defined('_PS_VERSION_')) {
     exit;
 }
 
+require_once dirname(__FILE__) . '/KiyohInvitationSupport.php';
+
 /**
  * Manages module configuration and settings
  */
@@ -155,7 +157,9 @@ class KiyohConfigManager
         return [
             'trigger_status' => self::parseCommaSeparated(Configuration::get('KIYOH_TRIGGER_STATUS')),
             'delay_days' => (int)Configuration::get('KIYOH_DELAY_DAYS'),
-            'invitation_type' => Configuration::get('KIYOH_INVITATION_TYPE'),
+            'invitation_type' => KiyohInvitationSupport::normalizeInvitationType(
+                Configuration::get('KIYOH_INVITATION_TYPE')
+            ),
             'max_products' => (int)Configuration::get('KIYOH_MAX_PRODUCTS'),
             'product_sort_order' => Configuration::get('KIYOH_PRODUCT_SORT_ORDER'),
             'excluded_customer_groups' => self::parseCommaSeparated(Configuration::get('KIYOH_EXCLUDED_GROUPS')),
