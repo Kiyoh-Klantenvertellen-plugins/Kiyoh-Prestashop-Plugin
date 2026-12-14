@@ -12,6 +12,7 @@ if (!defined('_PS_VERSION_')) {
 }
 
 require_once dirname(__FILE__) . '/KiyohProductData.php';
+require_once dirname(__FILE__) . '/KiyohInvitationSupport.php';
 
 /**
  * Invitation data structure for Kiyoh API
@@ -60,7 +61,9 @@ class KiyohInvitationData
         // Basic invitation data
         $invitationData->delay = (int)($config['delay_days'] ?? 7);
         $invitationData->email = $customer->email;
-        $invitationData->invitationType = $config['invitation_type'] ?? 'both';
+        $invitationData->invitationType = KiyohInvitationSupport::normalizeInvitationType(
+            $config['invitation_type'] ?? null
+        );
         $invitationData->productInvite = $invitationData->invitationType === 'product';
         
         // Customer name
