@@ -11,8 +11,6 @@
 - `ps_kiyoh_invitations` gains `failure_class`, `retry_attempts`, and `next_retry_at` on upgrade. Fresh installs include these columns from `sql/install.sql`.
 - Module version is 1.4.4.
 
-**Note:** Rebase this release on top of pending 1.4.2 / 1.4.3 work after those pull requests merge.
-
 ## 1.4.1 — 2026-10-28
 
 ### Fixed
